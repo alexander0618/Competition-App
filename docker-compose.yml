@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: stafeta_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: stafeta_muntilor
+      POSTGRES_USER: stafeta_admin
+      POSTGRES_PASSWORD: stafeta_secure_2026
+    ports:
+      - "5434:5432"
+    volumes:
+      - stafeta_pgdata:/var/lib/postgresql/data
+
+volumes:
+  stafeta_pgdata:
